@@ -1,0 +1,227 @@
+/* obsidian-elm-kit base styles, with the plugin's prefix filled in by `obsidian-elm build`,
+   which puts them ahead of the plugin's own styles. A view's root (`.{{prefix}}-view`), Elm
+   modals, `.{{prefix}}-button-scope`, `.{{prefix}}-settings` and the undo notice get the
+   shared button hover. */
+
+/* Flat, text-style buttons: titles, disclosures, collapse toggles, icon and link
+   buttons. Obsidian paints every <button> with a gray surface, border and shadow
+   through `button:not(.clickable-icon)`, which outranks a single-class rule, and
+   the shared hover rule below would repaint it too. Only `!important` beats both,
+   so the reset lives here once: give such buttons this class (`Kit.Ui.flat`)
+   instead of repeating it in their own rule. A hover or selected background on a
+   flat button needs `!important` and a more specific selector. */
+.{{prefix}}-flat-button {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Errors and refused saves: red, and marked with a symbol so they are not told apart by colour alone. */
+.{{prefix}}-error {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  border: 1px solid color-mix(in srgb, var(--color-red) 55%, transparent);
+  border-left-width: 4px;
+  border-radius: var(--radius-s);
+  color: var(--text-error);
+  background: color-mix(in srgb, var(--color-red) 12%, var(--background-primary));
+  font-weight: var(--font-semibold);
+}
+.{{prefix}}-error::before { content: "⚠"; flex: 0 0 auto; }
+.{{prefix}}-modal .{{prefix}}-error { margin: 12px 0 0; padding: 10px 12px; }
+
+/* The fuzzy field (`Kit.Picker`). */
+.{{prefix}}-fuzzy-field { position: relative; min-width: 0; }
+.{{prefix}}-fuzzy-results {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  max-height: min(260px, 38vh);
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+  box-shadow: var(--shadow-s);
+}
+.{{prefix}}-fuzzy-results button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  text-align: left;
+}
+.{{prefix}}-fuzzy-results button:hover,
+.{{prefix}}-fuzzy-results button:focus,
+.{{prefix}}-fuzzy-results button.is-active { background: var(--background-modifier-hover) !important; }
+.{{prefix}}-fuzzy-results button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.{{prefix}}-fuzzy-results button > small { flex: 0 0 auto; color: var(--text-muted); }
+
+/* Elm modals (`ElmModal`): Obsidian's setting rows as a two-column form. */
+.modal.{{prefix}}-modal-shell {
+  width: min(720px, calc(100vw - 32px));
+  max-width: 720px;
+}
+.{{prefix}}-modal { width: 100%; }
+.{{prefix}}-modal form > h2 { margin-top: 0; }
+.{{prefix}}-modal .setting-item {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.{{prefix}}-modal .setting-item-info,
+.{{prefix}}-modal .setting-item-control { min-width: 0; }
+.{{prefix}}-modal .setting-item-control {
+  width: 100%;
+  justify-content: stretch;
+}
+.{{prefix}}-modal .setting-item-control > .{{prefix}}-fuzzy-field {
+  width: 100%;
+  max-width: none;
+  flex: 1 1 auto;
+}
+.{{prefix}}-modal input:not([type="checkbox"]),
+.{{prefix}}-modal select {
+  width: 100%;
+  max-width: none;
+}
+.{{prefix}}-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.{{prefix}}-modal-delete { margin-right: auto; }
+@media (max-width: 600px) {
+  .modal.{{prefix}}-modal-shell { width: calc(100vw - 12px); max-width: none; }
+  .{{prefix}}-modal .setting-item { display: flex; align-items: stretch; flex-direction: column; gap: 6px; }
+  .{{prefix}}-modal .setting-item-control { width: 100%; }
+  .{{prefix}}-modal .setting-item:not(.mod-toggle):not(.setting-item-heading) .setting-item-control > input[type="checkbox"],
+  .{{prefix}}-modal .setting-item:not(.mod-toggle):not(.setting-item-heading) .setting-item-control > .{{prefix}}-labelled > input[type="checkbox"] {
+    width: var(--checkbox-size);
+    max-width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    flex: 0 0 var(--checkbox-size);
+    margin-inline-end: auto;
+  }
+  .{{prefix}}-modal input:not([type="checkbox"]),
+  .{{prefix}}-modal select { width: 100%; min-height: 42px; }
+}
+
+/* A file suggestion's folder (`FilePickerModal`). */
+.{{prefix}}-suggestion-meta {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Buttons with a surface lighten on hover, in every scope the plugin renders
+   buttons in. Flat buttons keep their own cues (text colour, underline, border)
+   and opt out through `.{{prefix}}-flat-button`. */
+:is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) button.mod-cta {
+  color: var(--text-on-accent);
+  font-weight: var(--font-semibold);
+}
+/* Themes often give gray and red buttons a hover colour equal to their normal
+   one, so the hover is mixed here. Gray buttons are white in light themes and
+   can't get lighter, so they darken slightly there instead. */
+:is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) { --{{prefix}}-hover-tint: white; }
+.theme-light :is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) { --{{prefix}}-hover-tint: black; }
+@media (hover: hover) {
+  :is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) button:not(:disabled) {
+    cursor: pointer;
+  }
+  :is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) button:not(:disabled):not(.{{prefix}}-flat-button):not(.is-active):not(.mod-cta):not(.mod-warning):hover {
+    background: color-mix(in srgb, var(--interactive-normal) 85%, var(--{{prefix}}-hover-tint));
+    border-color: var(--background-modifier-border-hover);
+  }
+  /* Obsidian's `setWarning()` adds `mod-destructive mod-cta` (older versions
+     `mod-warning`), so a destructive button is excluded from the accent hover
+     or it turns blue instead of a lighter red. */
+  :is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) button.mod-cta:not(.mod-destructive):not(:disabled):hover {
+    background: var(--interactive-accent-hover);
+    color: var(--text-on-accent);
+  }
+  :is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) button:is(.mod-warning, .mod-destructive):not(:disabled):hover {
+    background: color-mix(in srgb, var(--background-modifier-error) 85%, white);
+    color: var(--text-on-accent);
+  }
+  /* Active toggles are accent-filled, some with `!important`. */
+  :is(.{{prefix}}-view, .{{prefix}}-modal, .{{prefix}}-button-scope, .{{prefix}}-settings, .{{prefix}}-undo-notice) button.is-active:not(:disabled):not(.{{prefix}}-flat-button):hover {
+    background: var(--interactive-accent-hover) !important;
+  }
+}
+
+/* Undo, offered in place of asking first (`showUndoNotice`). */
+.{{prefix}}-undo-notice { display: flex; align-items: center; gap: 12px; }
+.{{prefix}}-undo-notice button { flex: 0 0 auto; }
+
+/* Keyboard focus. Rings use `outline`, which `.{{prefix}}-flat-button` leaves alone (it
+   removes the box-shadow Obsidian draws its own button ring with), and only show
+   for keyboard focus, not clicks. Add a plugin's own focusable rows to this list
+   in its stylesheet. */
+.{{prefix}}-flat-button:focus-visible,
+.{{prefix}}-title-link:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .{{prefix}}-flat-button:focus-visible,
+  .{{prefix}}-title-link:focus-visible { outline-color: Highlight; }
+}
+
+/* Accessible names without tooltips: Obsidian shows a hover tooltip for every
+   `aria-label` and `title`, so names are hidden text instead (`Kit.Ui.srOnly`,
+   `Kit.Ui.labelled`). */
+.{{prefix}}-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.{{prefix}}-labelled { display: contents; }
+
+/* Links written in a title (`Kit.Links`). A Markdown link is followed by where it
+   goes, in muted text. */
+.{{prefix}}-title-link {
+  color: var(--link-color, var(--text-accent));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.{{prefix}}-title-link:hover { text-decoration-color: currentColor; }
+.{{prefix}}-title-link-host { color: var(--text-muted); font-size: var(--font-ui-smaller); font-weight: normal; }
+
+/* Uncaught errors from the plugin's code (`ErrorBar`). The bar sits between the
+   view's header and its content, outside the DOM Elm owns. */
+.{{prefix}}-error-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-error);
+  background: color-mix(in srgb, var(--background-modifier-error) 12%, var(--background-primary));
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+.{{prefix}}-error-bar-icon { color: var(--text-error); font-weight: var(--font-semibold); }
+.{{prefix}}-error-bar-text { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.{{prefix}}-error-bar-actions { display: flex; gap: 6px; margin-left: auto; }

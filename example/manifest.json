@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-elm-kit-example",
+  "name": "Elm Kit Example",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.0",
+  "description": "The smallest plugin built on obsidian-elm-kit: one view, one command.",
+  "author": "Andy",
+  "isDesktopOnly": false
+}

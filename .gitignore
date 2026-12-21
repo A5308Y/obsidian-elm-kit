@@ -1,0 +1,11 @@
+node_modules/
+elm-stuff/
+.elm-home/
+.generated/
+.DS_Store
+coverage/
+example/main.js
+example/styles.css
+example/.generated/
+example/elm-stuff/
+example/.elm-home/

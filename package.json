@@ -1,0 +1,51 @@
+{
+  "name": "obsidian-elm-kit",
+  "version": "0.1.0",
+  "description": "Shared host, Elm modules, styles and build tooling for Obsidian plugins with Elm views.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Andy",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing/obsidian-stub": "./testing/obsidian-stub.ts",
+    "./testing/vitest": "./testing/vitest.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "obsidian-elm": "bin/obsidian-elm.mjs"
+  },
+  "files": [
+    "bin",
+    "tools",
+    "src",
+    "elm",
+    "css",
+    "testing",
+    "CLAUDE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && vitest run && elm-test && npm run example",
+    "test:ts": "vitest run",
+    "test:elm": "elm-test",
+    "example": "cd example && node ../bin/obsidian-elm.mjs build"
+  },
+  "peerDependencies": {
+    "esbuild": ">=0.25",
+    "obsidian": ">=1.13.0",
+    "typescript": ">=5.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.13.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.1"
+  }
+}
