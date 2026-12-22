@@ -36,6 +36,22 @@ Obsidian paints every `<button>` with a gray surface, border and shadow through
   specific selector than the class.
 - Buttons meant to look like buttons (`mod-cta`, toolbar buttons) keep Obsidian's surface.
 
+## The shared look
+
+"THE SHARED LOOK" at the end of `css/base.css` is what makes plugins on the kit look alike.
+Change it there, not in a plugin.
+
+- Buttons and fields are outlined rounded rectangles (`--<p>-control-radius`: 8px, 10px on
+  mobile). The block sets Obsidian's own variables on `.<p>-view`, `ElmModal` and
+  `.<p>-button-scope`: don't restyle single buttons, and don't bring back mobile pills.
+- Filled accent (`mod-cta`) is the one main step on a screen, outlined everything else,
+  `Ui.flat` minor steps, `.<p>-quiet-danger` a delete beside the main step.
+- Spacing takes `--<p>-space-1` … `-5` (4px steps), small rounded labels `--<p>-chip-*`.
+- A view has one bar, `.<p>-toolbar.<p>-one-bar`: what is used all the time, with the main
+  step at the right (`.<p>-bar-end`). The rest goes in `.<p>-more-controls`, opened by
+  `Ui.moreToggle` with `.is-controls-open` on the view's root. Obsidian names the view, so
+  the bar has no title.
+
 ## No tooltips; accessible names as hidden text
 
 - No `title` attributes, no `setTooltip`, no `aria-label`: Obsidian shows a hover tooltip

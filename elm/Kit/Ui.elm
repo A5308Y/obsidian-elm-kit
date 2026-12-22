@@ -9,6 +9,7 @@ module Kit.Ui exposing
     , matches
     , maybeList
     , maybeView
+    , moreToggle
     , onEnter
     , onKeyDown
     , onModEnter
@@ -32,8 +33,8 @@ build from `obsidian-elm.config.mjs`), so two plugins never style each other.
 -}
 
 import Html exposing (Html, label, span, text)
-import Html.Attributes exposing (attribute, class)
-import Html.Events exposing (custom, on)
+import Html.Attributes exposing (attribute, class, classList)
+import Html.Events exposing (custom, on, onClick)
 import Json.Decode as Decode exposing (Decoder)
 import Kit.Config as Config
 import Set
@@ -184,6 +185,26 @@ maybeView maybeValue render =
 maybeList : Maybe a -> (a -> b) -> List b
 maybeList maybeValue render =
     Maybe.map (render >> List.singleton) maybeValue |> Maybe.withDefault []
+
+
+{-| Shows and hides what a view's one bar leaves out (`.is-controls-open` on the view's
+root, see "ONE BAR PER VIEW" in `base.css`). `active` counts the filters that are on
+behind it, so a hidden one is still told.
+-}
+moreToggle : { open : Bool, active : Int } -> msg -> Html msg
+moreToggle { open, active } toggle =
+    Html.button
+        [ classList [ ( cls "more-toggle", True ), ( "is-active", open ) ]
+        , attribute "aria-expanded" (boolAttribute open)
+        , onClick toggle
+        ]
+        [ text "More"
+        , if active > 0 then
+            span [ class (cls "more-count") ] [ text (" (" ++ String.fromInt active ++ ")") ]
+
+          else
+            text ""
+        ]
 
 
 boolAttribute : Bool -> String
