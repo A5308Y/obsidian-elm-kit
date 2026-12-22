@@ -25,9 +25,14 @@ Rules for plugins built on it are in [CLAUDE.md](CLAUDE.md).
   "dev": "obsidian-elm dev",
   "build": "obsidian-elm build",
   "deploy": "obsidian-elm build --deploy",
+  "deploy:reload": "obsidian-elm build --deploy --reload",
   "test": "obsidian-elm elm-config && vitest run && elm-test"
 }
 ```
+
+`--reload` reloads the plugin in every vault the deploy updated. It needs Obsidian's command
+line tool (Settings → General → Command line interface), and starts Obsidian if it isn't
+running.
 
 esbuild bundles the kit into the plugin's `main.js`, so plugins don't share it at runtime
 and each can be on its own version. The kit ships TypeScript; esbuild compiles it and the

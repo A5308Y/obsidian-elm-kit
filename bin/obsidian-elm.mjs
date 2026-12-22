@@ -8,12 +8,13 @@ import { deploy } from "../tools/deploy.mjs";
 const USAGE = `obsidian-elm <command>
 
   build        Elm (optimised), styles, type check and bundle; --deploy also deploys
+               (with --reload it reloads the plugin there too)
   dev          build, then rebuild on every change
   build-elm    compile the Elm mains (--optimize) and write their types
   elm-config   write only Kit.Config, e.g. before elm-test
   css          write styles.css
   typecheck    tsc --noEmit
-  deploy       copy the built plugin into the vaults (--test-vault-only)`;
+  deploy       copy the built plugin into the vaults (--test-vault-only, --reload)`;
 
 const [command, ...flags] = process.argv.slice(2);
 
@@ -22,7 +23,7 @@ try {
   switch (command) {
     case "build":
       await build(config);
-      if (flags.includes("--deploy")) await deploy(config);
+      if (flags.includes("--deploy")) await deploy(config, { reload: flags.includes("--reload") });
       break;
     case "dev":
       await dev(config);
@@ -40,7 +41,7 @@ try {
       typecheck(config);
       break;
     case "deploy":
-      await deploy(config, { testVaultOnly: flags.includes("--test-vault-only") });
+      await deploy(config, { testVaultOnly: flags.includes("--test-vault-only"), reload: flags.includes("--reload") });
       break;
     default:
       console.log(USAGE);

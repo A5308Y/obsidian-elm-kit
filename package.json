@@ -1,6 +1,6 @@
 {
   "name": "obsidian-elm-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared host, Elm modules, styles and build tooling for Obsidian plugins with Elm views.",
   "type": "module",
   "private": true,
