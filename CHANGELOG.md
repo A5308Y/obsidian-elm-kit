@@ -3,6 +3,12 @@
 Plugins pin the kit to a tag (`github:<owner>/obsidian-elm-kit#vX.Y.Z`). A major version
 changes the Elm ↔ host protocol or the API; minor versions add; patches fix.
 
+## 0.3.0
+
+- `obsidian-elm build --deploy --reload` and `obsidian-elm deploy --reload` reload the plugin
+  in each vault they updated, through Obsidian's command line tool. Without the tool the
+  deploy still succeeds and says that the plugin wasn't reloaded.
+
 ## 0.2.0
 
 The shared look, taken from Dragonglass. A plugin that uses `.<p>-view`, `ElmModal` or
