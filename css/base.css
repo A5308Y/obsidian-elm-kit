@@ -225,3 +225,119 @@
 .{{prefix}}-error-bar-icon { color: var(--text-error); font-weight: var(--font-semibold); }
 .{{prefix}}-error-bar-text { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
 .{{prefix}}-error-bar-actions { display: flex; gap: 6px; margin-left: auto; }
+
+/* THE SHARED LOOK
+   What makes plugins on the kit look alike: one scale, one shape for controls, one bar per view. */
+
+/* Spacing comes in steps of 4px, and small rounded labels share one chip shape. Set on `body`, so modals outside a
+   view have them too. */
+body {
+  --{{prefix}}-space-1: 4px;
+  --{{prefix}}-space-2: 8px;
+  --{{prefix}}-space-3: 12px;
+  --{{prefix}}-space-4: 16px;
+  --{{prefix}}-space-5: 24px;
+  --{{prefix}}-chip-radius: 999px;
+  --{{prefix}}-chip-padding: 1px var(--{{prefix}}-space-2);
+  --{{prefix}}-chip-font: var(--font-ui-smaller);
+  --{{prefix}}-chip-line: 1.6;
+}
+
+/* A control is a rounded rectangle with a hairline on the page's own background; the filled accent (`mod-cta`) is
+   the one main step, and pills are left to the small labels. The corners are 8px on the desktop and 10px on a
+   phone or tablet, where controls are taller. Obsidian's own rules read these variables, so setting them on the
+   plugin's views and dialogs is enough: don't restyle single buttons. Its own bars, menus and dialogs keep their
+   shape. A dialog built without `ElmModal` needs `.{{prefix}}-button-scope`. */
+body { --{{prefix}}-control-radius: 8px; }
+body.is-mobile { --{{prefix}}-control-radius: 10px; }
+:is(.{{prefix}}-view, .{{prefix}}-modal-shell, .{{prefix}}-button-scope) {
+  --button-radius: var(--{{prefix}}-control-radius);
+  --input-radius: var(--{{prefix}}-control-radius);
+  --textarea-radius: var(--{{prefix}}-control-radius);
+  --radius-m: var(--{{prefix}}-control-radius);
+  --interactive-normal: var(--background-primary);
+  --dropdown-background: var(--background-primary);
+  --background-modifier-form-field: var(--background-primary);
+  --input-shadow: inset 0 0 0 1px var(--background-modifier-border-hover);
+  --input-shadow-hover: var(--input-shadow);
+}
+body :is(.{{prefix}}-view, .{{prefix}}-modal-shell, .{{prefix}}-button-scope) button.mod-cta { box-shadow: none; }
+/* On mobile Obsidian makes them pills (a 44px radius) in light grey without an edge, which vanishes on our bars. */
+body.is-mobile :is(.{{prefix}}-view, .{{prefix}}-modal-shell, .{{prefix}}-button-scope) {
+  --radius-xl: var(--radius-l);
+  --input-border-width: 1px;
+}
+
+/* A delete beside the main step: red words instead of a filled button. */
+.{{prefix}}-quiet-danger:not(:disabled) { color: var(--text-error); }
+.{{prefix}}-quiet-danger:not(:disabled):hover { background: color-mix(in srgb, var(--color-red) 12%, transparent) !important; }
+
+/* ONE BAR PER VIEW
+   `.{{prefix}}-toolbar.{{prefix}}-one-bar` holds only what is used all the time: a search, More (`Kit.Ui.moreToggle`) and, on the
+   right (`.{{prefix}}-bar-end`), the main step. More sets `.is-controls-open` on the view's root and opens the rest,
+   `.{{prefix}}-more-controls`, on a second row. */
+.{{prefix}}-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px var(--{{prefix}}-bar-inset, 12px);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.{{prefix}}-toolbar input[type="search"] {
+  width: min(260px, 30vw);
+  min-width: 150px;
+}
+.{{prefix}}-toolbar-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  white-space: nowrap;
+}
+.{{prefix}}-toolbar-toggle input { width: 16px; height: 16px; margin: 0; }
+.{{prefix}}-toolbar button.is-active {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+}
+
+.{{prefix}}-one-bar {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: var(--{{prefix}}-space-2);
+  overflow: visible;
+  background: var(--background-primary);
+}
+.{{prefix}}-one-bar > *,
+.{{prefix}}-more-controls > * { flex: 0 0 auto; }
+.{{prefix}}-one-bar > input[type="search"] { flex: 0 1 280px; width: auto; min-width: 150px; }
+.{{prefix}}-one-bar > .{{prefix}}-shortcut-hint { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.{{prefix}}-one-bar > .{{prefix}}-bar-end { margin-left: auto; }
+.{{prefix}}-more-controls { display: none; }
+.is-controls-open > .{{prefix}}-one-bar > .{{prefix}}-more-controls {
+  --{{prefix}}-bar-space: var(--{{prefix}}-bar-inset, 12px);
+  display: flex;
+  flex: 0 0 calc(100% + 2 * var(--{{prefix}}-bar-space));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--{{prefix}}-space-2);
+  margin: 0 calc(-1 * var(--{{prefix}}-bar-space)) -8px;
+  padding: 8px var(--{{prefix}}-bar-space);
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+.{{prefix}}-more-controls > .{{prefix}}-shortcut-hint { flex: 1 0 100%; white-space: normal; }
+/* An open More is no filter that is on, so it isn't filled like one. */
+body:not(.is-phone) .{{prefix}}-one-bar > .{{prefix}}-more-toggle.is-active { color: var(--text-normal); background: var(--background-modifier-active-hover); }
+body.is-phone .{{prefix}}-one-bar { padding: var(--{{prefix}}-space-2) var(--{{prefix}}-space-4); }
+body.is-phone .{{prefix}}-one-bar { background: var(--background-secondary); }
+body.is-phone .{{prefix}}-one-bar > input[type="search"] { flex: 1 1 0; min-width: 8em; }
+/* Opened: the first line stays as it was, and the rest follows below it. */
+body.is-phone .is-controls-open > .{{prefix}}-one-bar > * { order: 1; }
+body.is-phone .is-controls-open > .{{prefix}}-one-bar > .{{prefix}}-more-toggle { order: 0; }
+body.is-phone .is-controls-open > .{{prefix}}-one-bar > .{{prefix}}-more-controls { order: 2; flex: 1 0 100%; margin: 0; padding: 0; border: 0; }
+body.is-phone .is-controls-open > .{{prefix}}-one-bar > .{{prefix}}-bar-end { margin-left: 0; }

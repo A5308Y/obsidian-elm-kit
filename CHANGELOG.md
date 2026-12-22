@@ -3,6 +3,17 @@
 Plugins pin the kit to a tag (`github:<owner>/obsidian-elm-kit#vX.Y.Z`). A major version
 changes the Elm ↔ host protocol or the API; minor versions add; patches fix.
 
+## 0.2.0
+
+The shared look, taken from Dragonglass. A plugin that uses `.<p>-view`, `ElmModal` or
+`.<p>-button-scope` gets the new controls with its next build, without changing its code:
+
+- `base.css`: controls with a hairline and 8px corners (10px on mobile, instead of
+  Obsidian's pills), the spacing and chip variables (`--<p>-space-1` … `-5`,
+  `--<p>-chip-*`, `--<p>-control-radius`), one bar per view (`.<p>-toolbar.<p>-one-bar`,
+  `.<p>-bar-end`, `.<p>-more-controls`) and `.<p>-quiet-danger`.
+- Elm: `Kit.Ui.moreToggle`.
+
 ## 0.1.0
 
 First version, taken from Dragonglass and obsidian_star:

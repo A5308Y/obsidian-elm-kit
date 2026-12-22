@@ -5,7 +5,7 @@ The shared half of Obsidian plugins whose views are written in Elm. It holds:
 - **the TypeScript host:** mounting Elm in views, modals and rendered blocks, the command
   envelope, and the helpers every such plugin needs;
 - **the matching Elm modules** (`Kit.*`);
-- **base styles** (`css/base.css`);
+- **base styles** (`css/base.css`), with the look the plugins share;
 - **the build:** `obsidian-elm` compiles Elm with typed ports, writes the styles,
   type-checks, bundles and deploys to vaults.
 
