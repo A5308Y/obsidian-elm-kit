@@ -49,18 +49,18 @@ export async function deploy(config, { testVaultOnly = false, reload = false, ru
 /** How long one vault's reload may take, in milliseconds; Obsidian may have to start first. */
 const RELOAD_TIMEOUT = 30_000;
 
-const runCommand = (command, args) => promisify(execFile)(command, args, { timeout: RELOAD_TIMEOUT });
+const runCommand = (command, args, cwd) => promisify(execFile)(command, args, { cwd, timeout: RELOAD_TIMEOUT });
 
 /**
- * Reloads the plugin through Obsidian's command line tool, which finds a vault by its name, the
- * name of its folder. The files are already in place, so a failed reload is only reported: the
- * tool is off until it is enabled in Obsidian's settings.
+ * Obsidian targets the vault in the working directory. Passing a folder name
+ * instead can select a different project's identically named test vault.
+ * The files are already in place, so a failed reload is only reported.
  */
 async function reloadPlugin(name, id, vaultPaths, run) {
   for (const path of vaultPaths) {
     const vault = basename(path);
     try {
-      const { stdout = "" } = await run("obsidian", [`vault=${vault}`, "plugin:reload", `id=${id}`]);
+      const { stdout = "" } = await run("obsidian", ["plugin:reload", `id=${id}`], path);
       // The tool may report a failure in words only.
       if (/^\s*error\b/i.test(stdout)) throw new Error(stdout.trim());
       console.log(`Reloaded ${name} in ${vault}.`);

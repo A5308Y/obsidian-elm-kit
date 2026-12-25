@@ -25,7 +25,7 @@ beforeEach(async () => {
 afterEach(() => rm(root, { recursive: true, force: true }));
 
 const built = (vault: string) => readFile(join(root, vault, ".obsidian/plugins/my-plugin/main.js"), "utf8");
-const reloadOf = (vault: string) => ["obsidian", [`vault=${vault}`, "plugin:reload", "id=my-plugin"]];
+const reloadOf = (vault: string) => ["obsidian", ["plugin:reload", "id=my-plugin"], join(root, vault)];
 
 describe("deploying", () => {
   it("reloads nothing unless asked", async () => {
@@ -39,6 +39,15 @@ describe("deploying", () => {
     const run = vi.fn(async () => ({ stdout: "" }));
     await deploy(config, { reload: true, run });
     expect(run.mock.calls).toEqual([reloadOf("Test Vault"), reloadOf("Main Vault")]);
+  });
+
+  it("targets each vault by its working directory when their names match", async () => {
+    const other = join("other", "Test Vault");
+    await mkdir(join(root, other, ".obsidian"), { recursive: true });
+    await writeFile(join(root, ".vaults.json"), JSON.stringify({ vaults: [other] }));
+    const run = vi.fn(async () => ({ stdout: "" }));
+    await deploy(config, { reload: true, run });
+    expect(run.mock.calls).toEqual([reloadOf("Test Vault"), reloadOf(other)]);
   });
 
   it("leaves out vaults it didn't update", async () => {
