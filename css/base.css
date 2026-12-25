@@ -333,6 +333,8 @@ body.is-mobile :is(.{{prefix}}-view, .{{prefix}}-modal-shell, .{{prefix}}-button
 .{{prefix}}-more-controls > .{{prefix}}-shortcut-hint { flex: 1 0 100%; white-space: normal; }
 /* An open More is no filter that is on, so it isn't filled like one. */
 body:not(.is-phone) .{{prefix}}-one-bar > .{{prefix}}-more-toggle.is-active { color: var(--text-normal); background: var(--background-modifier-active-hover); }
+/* `!important`, since the hover of active toggles above has it. */
+body:not(.is-phone) .{{prefix}}-one-bar > .{{prefix}}-more-toggle.is-active:not(:disabled):hover { color: var(--text-normal); background: var(--background-modifier-active-hover) !important; }
 body.is-phone .{{prefix}}-one-bar { padding: var(--{{prefix}}-space-2) var(--{{prefix}}-space-4); }
 body.is-phone .{{prefix}}-one-bar { background: var(--background-secondary); }
 body.is-phone .{{prefix}}-one-bar > input[type="search"] { flex: 1 1 0; min-width: 8em; }

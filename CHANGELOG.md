@@ -3,6 +3,11 @@
 Plugins pin the kit to a tag (`github:<owner>/obsidian-elm-kit#vX.Y.Z`). A major version
 changes the Elm ↔ host protocol or the API; minor versions add; patches fix.
 
+## 0.3.1
+
+- `base.css`: an open "More" (`Ui.moreToggle`) keeps its quiet fill while hovered. It took the
+  accent of an active toggle under normal text, hard to read in dark mode.
+
 ## 0.3.0
 
 - `obsidian-elm build --deploy --reload` and `obsidian-elm deploy --reload` reload the plugin
