@@ -3,6 +3,12 @@
 Plugins pin the kit to a tag (`github:<owner>/obsidian-elm-kit#vX.Y.Z`). A major version
 changes the Elm ↔ host protocol or the API; minor versions add; patches fix.
 
+## 0.4.0
+
+- The build expects Elm 0.19.3 unless a plugin says otherwise. A plugin that moves with it
+  changes `elm-version` in its `elm.json` files and takes `elm-test` 0.19.3-0; one that stays
+  sets `elm.version` to `"0.19.2"` in its `obsidian-elm.config.mjs`.
+
 ## 0.3.1
 
 - `base.css`: an open "More" (`Ui.moreToggle`) keeps its quiet fill while hovered. It took the
