@@ -46,7 +46,7 @@ export function normalizeConfig(raw, root) {
       generated: elm.generated ?? ".generated",
       // A project-local Elm home keeps packages per project; `null` uses ~/.elm.
       home: elm.home === undefined ? ".elm-home" : elm.home,
-      version: elm.version ?? "0.19.2",
+      version: elm.version ?? "0.19.3",
       watch: elm.watch ?? [...new Set(elm.entries.map((entry) => dirname(entry)))],
     },
     styles: raw.styles ?? null,
